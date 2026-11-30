@@ -7,10 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "deploy": "npm run build && npx wrangler deploy",
-    "cf:tail": "npx wrangler tail app --format pretty"
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:tail": "npx wrangler tail app --format pretty",
+    "db:migrate": "npx wrangler d1 execute app --remote --file=./migrations/0001_create_leads.sql"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -23,6 +26,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.169.1"
   }
 }

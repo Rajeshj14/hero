@@ -2,9 +2,17 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "app",
   "compatibility_date": "2026-11-30",
+  "main": ".open-next/worker.js",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": "./out"
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
   },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "app",
+    "database_id": "042d89a2-2317-4699-8011-703c0f92f0a3"
+  }],
   "observability": {
     "enabled": true
   }
