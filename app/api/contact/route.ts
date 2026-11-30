@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   try {
     const { env } = getCloudflareContext();
     const database = env.DB as D1Database;
-    await database.prepare("INSERT INTO leads (name, email, project) VALUES (?, ?, ?)")
+    await database.prepare("INSERT INTO enquiries (name, email, project) VALUES (?, ?, ?)")
       .bind(name.trim(), email.trim().toLowerCase(), project.trim())
       .run();
     return Response.json({ ok: true }, { status: 201 });
