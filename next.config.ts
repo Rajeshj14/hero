@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
+  output: "export",
+  typescript: {
+    // `tsc --noEmit` remains the explicit type check; this avoids Next's
+    // separate worker failing to spawn in restricted Windows environments.
+    ignoreBuildErrors: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

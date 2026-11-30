@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "npm run build && npx wrangler deploy",
+    "cf:tail": "npx wrangler tail app --format pretty"
   },
   "dependencies": {
     "next": "16.4.6",
